@@ -1,0 +1,23 @@
+# Réglages du chatbot The Tag — version 2 (contexte complet)
+
+# Modèle et Ollama
+modele: qwen3:4b-instruct-2507-q4_K_M   # Qwen3 4B sans réflexion (la version « thinking » écrit ~1 500 mots avant de répondre)
+ollama_url: http://localhost:11434
+num_ctx: 8192              # mémoire de travail du modèle, en tokens (Ollama coupe sans prévenir au-delà)
+temperature: 0.2           # bas = réponses plus stables d'une fois sur l'autre
+seed: 42
+garder_modele_charge: 30m  # évite de recharger le modèle (≈ 2 min) entre deux questions
+delai_max_s: 1800          # temps maximum accordé à une réponse
+
+# Données
+dossier_donnees: donnees
+descriptions: completes    # completes | courtes (1re phrase seulement : prompt plus court, plus rapide)
+
+# Conversation
+messages_historique: 6     # nombre de messages précédents transmis au modèle
+
+# Garde-fous
+relance_si_alerte_grave: true   # si un garde-fou détecte une erreur grave, on redemande une fois au modèle
+
+# Évaluation : moment simulé (les questions « vous êtes ouverts ? » en dépendent)
+moment_evaluation: "2026-11-20 13:00"   # un vendredi

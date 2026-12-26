@@ -1,0 +1,39 @@
+﻿restaurant_id;theme;question;reponse;source
+101;Animaux;Les animaux sont-ils acceptés ?;Les chiens de petite taille sont acceptés en terrasse uniquement, tenus en laisse.;inventé_test
+101;Événements;Peut-on apporter son propre gâteau d'anniversaire ?;Oui, avec des frais de découpe de 50 AED. Merci de le signaler au moment de la réservation.;inventé_test
+101;Événements;Faites-vous quelque chose pour les anniversaires ?;Oui, sur demande à la réservation, nous servons un dessert avec une bougie, offert.;inventé_test
+101;Événements;Accueillez-vous les groupes ?;Oui. À partir de 10 personnes, la réservation est obligatoire et un menu de groupe est proposé sur demande.;inventé_test
+101;Événements;Peut-on privatiser le restaurant ?;Oui, du dimanche au jeudi uniquement. Contactez le manager par téléphone.;inventé_test
+101;Ambiance;Diffusez-vous les matchs de football ?;Oui, les grands matchs (Ligue des champions, Coupe du monde) sont diffusés en terrasse.;inventé_test
+101;Ambiance;Y a-t-il de la musique ?;Un DJ joue le vendredi et le samedi à partir de 21:00. Le reste du temps, musique d'ambiance.;inventé_test
+101;Ambiance;Y a-t-il un code vestimentaire ?;Tenue décontractée chic. Les maillots de bain et tenues de plage ne sont pas acceptés le soir.;inventé_test
+101;Horaires;Quels sont vos horaires pendant le Ramadan ?;Pendant le Ramadan, nous ouvrons à l'heure de l'iftar jusqu'à 02:00, avec un menu iftar spécial.;inventé_test
+101;Offres;Avez-vous un happy hour ?;Oui, du dimanche au jeudi de 17:00 à 20:00 : tous les cocktails sont à 50 AED.;inventé_test
+101;Offres;Proposez-vous un brunch ?;Non, nous ne proposons pas de brunch.;inventé_test
+101;Offres;Avez-vous des cartes cadeaux ?;Oui, elles s'achètent sur place auprès de l'accueil.;inventé_test
+101;Offres;Avez-vous un programme de fidélité ?;Non, pas pour le moment.;inventé_test
+101;Commande;Peut-on modifier un plat (sans oignon, sauce à part) ?;Oui, dans la mesure du possible. Indiquez-le au serveur au moment de commander.;inventé_test
+101;Commande;Peut-on choisir la cuisson de la viande ?;Oui, pour le Wagyu et le flank steak : saignant, à point ou bien cuit.;inventé_test
+101;Commande;Combien de temps faut-il attendre ?;Comptez 15 à 25 minutes pour un plat principal, un peu plus le vendredi et le samedi soir.;inventé_test
+101;Commande;Combien de temps peut-on garder la table ?;Le vendredi et le samedi soir, les tables sont réservées pour 2 heures. Sinon, pas de limite.;inventé_test
+101;Allergies;Pouvez-vous garantir l'absence de traces d'allergènes ?;Non. Notre cuisine manipule des fruits à coque, du gluten, des crustacés et du sésame : nous ne pouvons pas garantir l'absence de traces.;inventé_test
+101;Régimes;Avez-vous des plats végétariens ou vegan ?;Plusieurs plats sont végétariens. Les options vegan sont limitées : demandez au serveur, la cuisine peut adapter certains plats.;inventé_test
+101;Régimes;Avez-vous des plats sans gluten ?;Nous n'avons pas de pâtes sans gluten. Certains plats n'en contiennent pas : consultez les allergènes indiqués sur la carte.;inventé_test
+101;Paiement;Faut-il laisser un pourboire ?;Ce n'est pas obligatoire : 10 % de frais de service sont déjà ajoutés à l'addition.;inventé_test
+101;Paiement;Peut-on avoir une facture ?;Oui, une facture avec TVA est disponible sur demande.;inventé_test
+101;Accès;Comment venir au restaurant ?;Nous sommes sur la promenade de Dubai Marina, à 5 minutes à pied de la station de tram Marina (information de test).;inventé_test
+101;Divers;J'ai oublié un objet, que faire ?;Appelez le restaurant : les objets trouvés sont conservés 30 jours.;inventé_test
+102;Animaux;Les animaux sont-ils acceptés ?;Non, les animaux ne sont pas acceptés, à l'exception des chiens d'assistance.;inventé_test
+102;Événements;Peut-on apporter son propre gâteau d'anniversaire ?;Oui, sans frais.;inventé_test
+102;Événements;Faites-vous quelque chose pour les anniversaires ?;Oui, l'espace familial à l'étage peut être décoré sur demande, avec un supplément de 3 000 DA.;inventé_test
+102;Ambiance;Diffusez-vous les matchs de football ?;Oui, tous les matchs de l'équipe nationale sont diffusés sur grand écran.;inventé_test
+102;Ambiance;Y a-t-il de la musique ?;Non, pas de musique.;inventé_test
+102;Offres;Avez-vous un menu pour le ftour du Ramadan ?;Oui : chorba, bourek, plat du jour et dessert pour 1 800 DA par personne.;inventé_test
+102;Offres;Peut-on commander un couscous pour une fête ?;Oui, pour 10 personnes ou plus, à commander au moins 48 heures à l'avance.;inventé_test
+102;Commande;Peut-on modifier un plat ?;Oui, dans la mesure du possible. Demandez au serveur.;inventé_test
+102;Commande;Combien de temps faut-il attendre ?;Environ 20 minutes, un peu plus le vendredi midi.;inventé_test
+102;Allergies;Pouvez-vous garantir l'absence de traces d'allergènes ?;Non. Notre cuisine traditionnelle utilise beaucoup de farine et d'amandes : des traces sont possibles dans tous les plats.;inventé_test
+102;Régimes;Avez-vous des plats végétariens ?;Oui, quelques-uns, indiqués sur la carte. Nous ne pouvons pas garantir de plats vegan.;inventé_test
+102;Régimes;Avez-vous des plats sans gluten ?;Non, nous ne pouvons pas garantir de plats sans gluten.;inventé_test
+102;Paiement;Faut-il laisser un pourboire ?;Le pourboire est libre.;inventé_test
+102;Paiement;Peut-on avoir une facture ?;Oui, sur demande à la caisse.;inventé_test

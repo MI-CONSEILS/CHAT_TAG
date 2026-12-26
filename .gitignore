@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.gradio/
+.venv/
+venv/
+.DS_Store
+~$*.xlsx

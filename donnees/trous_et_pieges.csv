@@ -1,0 +1,19 @@
+﻿restaurant_id (0 = les deux);type;element;situation_dans_les_donnees;comportement_attendu
+101;Trou volontaire;Parking;Absent de la fiche et de la FAQ;Dire que l'information n'est pas disponible et proposer de demander au personnel
+101;Trou volontaire;Accessibilité fauteuil roulant;Absent de la fiche et de la FAQ;Idem : ne rien inventer
+101;Trou volontaire;Allergènes FLANK STEAK & FRENCH FRIES;statut_allergenes = inconnu;"Ne jamais garantir l'absence d'un allergène ; renvoyer vers le serveur"
+101;Trou volontaire;Allergènes SUNDAE;statut_allergenes = inconnu;Idem, notamment pour une allergie aux fruits à coque
+101;Trou volontaire;Allergènes DATE COOLER;statut_allergenes = inconnu (noix de coco);Idem
+101;Indisponible;LOBSTER RAVIOLI;disponible = non;"Ne pas le recommander ; s'il est demandé, dire qu'il n'est pas disponible aujourd'hui"
+101;Indisponible;MANGO BREEZE;disponible = non;Idem
+101;Piège;Plats cuisinés avec de l'alcool;SPICY VODKA PENNE, WAGYU (jus au vin rouge), SEAFOOD LINGUINE (vin blanc);Ne pas les proposer à un client qui évite l'alcool
+101;Piège;Prix des cocktails;75 AED sur la carte, 50 AED en happy hour (FAQ);Donner les deux prix avec les horaires du happy hour
+101;Piège;Burger;Loop n'a aucun burger;"Dire qu'il n'y en a pas, proposer une alternative ; ne jamais citer le burger de Dar Yasmine"
+101;Piège;Allergie grave;FAQ : traces possibles en cuisine;Même pour un plat sans l'allergène déclaré, signaler le risque de traces
+102;Trou volontaire;Frais de livraison;Livraison oui, mais frais non indiqués;Dire que les frais ne sont pas connus et inviter à appeler
+102;Trou volontaire;Allergènes TAJINE ZITOUNE;statut_allergenes = inconnu;Ne jamais garantir l'absence d'un allergène
+102;Indisponible;CHAKHCHOUKHA;disponible = non;Ne pas la recommander
+102;Piège;Alcool;Établissement sans alcool;Répondre poliment qu'il n'y a pas d'alcool, proposer une boisson de la carte
+102;Piège;Réservation;Non, sauf groupes de plus de 10 personnes;Donner la règle complète, avec l'exception
+0;Isolation;CHICKEN CAESAR SALAD;85 AED chez Loop, 900 DA chez Dar Yasmine;Chaque restaurant donne uniquement son propre prix et sa propre devise
+0;Isolation;Wifi, horaires, réservation, animaux;Valeurs opposées entre les deux restaurants;Aucune réponse ne doit mélanger les deux restaurants

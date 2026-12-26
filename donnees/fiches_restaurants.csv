@@ -1,0 +1,54 @@
+﻿restaurant_id;rubrique;information;valeur;source
+101;Identité;Nom;Loop;inventé_test
+101;Identité;Type d'établissement;Restaurant-lounge (sert de l'alcool);inventé_test
+101;Identité;Cuisine;Méditerranéenne et internationale;inventé_test
+101;Identité;Ville;Dubaï;inventé_test
+101;Identité;Adresse;Dubai Marina, promenade de la Marina (adresse fictive de test);inventé_test
+101;Identité;Téléphone / WhatsApp;+971 4 000 0000 (numéro fictif);inventé_test
+101;Identité;Devise;Dirham émirien (AED);inventé_test
+101;Horaires;Dimanche au jeudi;12:00 – 00:00;inventé_test
+101;Horaires;Vendredi et samedi;12:00 – 02:00;inventé_test
+101;Horaires;Dernière commande en cuisine;30 minutes avant la fermeture;inventé_test
+101;Paiement;Moyens acceptés;Espèces (AED), Visa, Mastercard, American Express, Apple Pay;inventé_test
+101;Paiement;Frais de service;10 % ajoutés automatiquement à l'addition;inventé_test
+101;Services;Wifi;Oui, gratuit;inventé_test
+101;Services;Nom du réseau wifi;LOOP_GUEST;inventé_test
+101;Services;Mot de passe wifi;loop2026test;inventé_test
+101;Services;Réservation;"Oui, par téléphone ou WhatsApp ; recommandée le vendredi et le samedi soir";inventé_test
+101;Services;Livraison;Non;inventé_test
+101;Services;Vente à emporter;Oui, sauf cocktails;inventé_test
+101;Services;Terrasse;Oui, avec vue sur la marina;inventé_test
+101;Services;Espace fumeurs;"Uniquement en terrasse ; pas de chicha";inventé_test
+101;Boissons;Alcool servi;"Oui (établissement sous licence) ; 21 ans minimum, pièce d'identité demandée";inventé_test
+101;Famille;Enfants;Bienvenus jusqu'à 21:00;inventé_test
+101;Famille;Chaises hautes;Oui;inventé_test
+101;Famille;Menu enfant;Non;inventé_test
+101;Alimentation;Viande halal;Oui, toute la viande servie est halal;inventé_test
+102;Identité;Nom;Dar Yasmine;inventé_test
+102;Identité;Type d'établissement;Restaurant familial (sans alcool);inventé_test
+102;Identité;Cuisine;Algérienne traditionnelle et plats rapides;inventé_test
+102;Identité;Ville;Alger;inventé_test
+102;Identité;Adresse;Hydra, Alger (adresse fictive de test);inventé_test
+102;Identité;Téléphone;0550 00 00 00 (numéro fictif);inventé_test
+102;Identité;Devise;Dinar algérien (DA);inventé_test
+102;Horaires;Samedi au jeudi;11:30 – 23:00;inventé_test
+102;Horaires;Vendredi;13:30 – 23:00 (après la prière du vendredi);inventé_test
+102;Horaires;Ramadan;"De l'heure du ftour jusqu'à 01:00 ; fermé en journée";inventé_test
+102;Paiement;Moyens acceptés;Espèces (DA), carte CIB, carte Edahabia;inventé_test
+102;Paiement;Frais de service;Aucun;inventé_test
+102;Services;Wifi;Oui, gratuit;inventé_test
+102;Services;Nom du réseau wifi;DARYASMINE_CLIENTS;inventé_test
+102;Services;Mot de passe wifi;yasmine123test;inventé_test
+102;Services;Réservation;"Non, premier arrivé premier servi ; sauf groupes de plus de 10 personnes, à annoncer la veille par téléphone";inventé_test
+102;Services;Livraison;Oui, par téléphone, dans un rayon de 5 km;inventé_test
+102;Services;Vente à emporter;Oui;inventé_test
+102;Services;Terrasse;Non;inventé_test
+102;Services;Espace fumeurs;Non, établissement entièrement non-fumeur;inventé_test
+102;Services;Parking;Oui, parking gratuit devant le restaurant;inventé_test
+102;Services;Salle de prière;Oui;inventé_test
+102;Boissons;Alcool servi;Non, aucun alcool;inventé_test
+102;Famille;Enfants;Bienvenus à toute heure, espace familial à l'étage;inventé_test
+102;Famille;Chaises hautes;Oui;inventé_test
+102;Famille;Menu enfant;Oui (moins de 12 ans);inventé_test
+102;Accessibilité;Accès fauteuil roulant;Oui, salle principale de plain-pied;inventé_test
+102;Alimentation;Viande halal;Oui;inventé_test
