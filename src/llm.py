@@ -1,8 +1,12 @@
-"""Dialogue avec le modèle via l'API locale d'Ollama (http://localhost:11434)."""
+"""Dialogue avec le modèle.
+
+Deux fournisseurs, choisis par « fournisseur » dans la configuration :
+  - ollama : modèle local (http://localhost:11434), pour les tests et l'évaluation sur PC ;
+  - bedrock : Amazon Bedrock (API Converse), utilisé par la Lambda en production.
+Les deux renvoient exactement le même dictionnaire.
+"""
 import re
 import time
-
-import requests
 
 
 class ErreurModele(Exception):
@@ -11,6 +15,10 @@ class ErreurModele(Exception):
 
 def verifier_ollama(config):
     """Vérifie qu'Ollama tourne et que le modèle est installé. Renvoie un message d'erreur ou None."""
+    if config.get("fournisseur", "ollama") != "ollama":
+        return None
+    import requests
+
     url = config["ollama_url"].rstrip("/")
     try:
         r = requests.get(f"{url}/api/tags", timeout=10)
@@ -26,6 +34,14 @@ def verifier_ollama(config):
 
 def discuter(messages, config):
     """Envoie la conversation au modèle. Renvoie le texte et les mesures de temps."""
+    if config.get("fournisseur", "ollama") == "bedrock":
+        return _discuter_bedrock(messages, config)
+    return _discuter_ollama(messages, config)
+
+
+def _discuter_ollama(messages, config):
+    import requests
+
     url = config["ollama_url"].rstrip("/") + "/api/chat"
     corps = {
         "model": config["modele"],
@@ -66,4 +82,72 @@ def discuter(messages, config):
         "tokens_reponse": data.get("eval_count", 0),
         "duree_lecture_s": round(data.get("prompt_eval_duration", 0) / 1e9, 1),
         "duree_ecriture_s": round(data.get("eval_duration", 0) / 1e9, 1),
+    }
+
+
+# ---------------------------------------------------------------- Amazon Bedrock
+_clients_bedrock = {}
+
+
+def _client_bedrock(region):
+    """Un client par région, gardé entre deux appels (la Lambda réutilise son conteneur)."""
+    if region not in _clients_bedrock:
+        import boto3
+        from botocore.config import Config
+
+        _clients_bedrock[region] = boto3.client(
+            "bedrock-runtime", region_name=region,
+            config=Config(read_timeout=20, connect_timeout=5, retries={"max_attempts": 2, "mode": "standard"}))
+    return _clients_bedrock[region]
+
+
+def _messages_converse(messages):
+    """Format Ollama → format Converse : le message « system » à part, des tours user/assistant
+    qui alternent et commencent par user (sinon Bedrock refuse la requête)."""
+    systeme, tours = [], []
+    for m in messages:
+        texte = str(m.get("content") or "").strip()
+        if not texte:
+            continue
+        if m["role"] == "system":
+            systeme.append({"text": texte})
+        elif tours and tours[-1]["role"] == m["role"]:
+            tours[-1]["content"][0]["text"] += "\n\n" + texte
+        else:
+            tours.append({"role": m["role"], "content": [{"text": texte}]})
+    while tours and tours[0]["role"] != "user":
+        tours.pop(0)
+    return systeme, tours
+
+
+def _discuter_bedrock(messages, config):
+    from botocore.exceptions import BotoCoreError, ClientError
+
+    systeme, tours = _messages_converse(messages)
+    if not tours:
+        raise ErreurModele("Aucun message client à envoyer au modèle.")
+    debut = time.perf_counter()
+    try:
+        r = _client_bedrock(config["bedrock_region"]).converse(
+            modelId=config["bedrock_model_id"], system=systeme, messages=tours,
+            inferenceConfig={"temperature": float(config["temperature"]),
+                             "maxTokens": int(config.get("max_tokens", 800))})
+    except ClientError as e:
+        code = e.response.get("Error", {}).get("Code", "")
+        raise ErreurModele(f"Erreur Bedrock {code} : {e}") from e
+    except BotoCoreError as e:
+        raise ErreurModele(f"Bedrock ne répond pas : {e}") from e
+    texte = "".join(b.get("text", "") for b in r.get("output", {}).get("message", {}).get("content", []))
+    texte = re.sub(r"<think>.*?</think>", "", texte, flags=re.S).strip()
+    usage = r.get("usage", {})
+    duree = round(time.perf_counter() - debut, 1)
+    return {
+        "texte": texte,
+        "reflexion": False,
+        "duree_s": duree,
+        "tokens_prompt": usage.get("inputTokens", 0),
+        "tokens_reponse": usage.get("outputTokens", 0),
+        # Bedrock ne sépare pas la lecture et l'écriture : tout est compté en écriture.
+        "duree_lecture_s": 0.0,
+        "duree_ecriture_s": duree,
     }

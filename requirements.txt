@@ -3,3 +3,4 @@ pyyaml
 pandas
 openpyxl
 gradio
+boto3

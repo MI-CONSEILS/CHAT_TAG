@@ -1,0 +1,1010 @@
+{
+  "restaurant": {
+    "id": 101,
+    "name": "Loop",
+    "city": "Dubaï",
+    "currency": "AED",
+    "serves_alcohol": true,
+    "practical_info": [
+      {
+        "section": "Identité",
+        "label": "Type d'établissement",
+        "value": "Restaurant-lounge (sert de l'alcool)"
+      },
+      {
+        "section": "Identité",
+        "label": "Cuisine",
+        "value": "Méditerranéenne et internationale"
+      },
+      {
+        "section": "Identité",
+        "label": "Adresse",
+        "value": "Dubai Marina, promenade de la Marina (adresse fictive de test)"
+      },
+      {
+        "section": "Identité",
+        "label": "Téléphone / WhatsApp",
+        "value": "+971 4 000 0000 (numéro fictif)"
+      },
+      {
+        "section": "Identité",
+        "label": "Devise",
+        "value": "Dirham émirien (AED)"
+      },
+      {
+        "section": "Horaires",
+        "label": "Dimanche au jeudi",
+        "value": "12:00 – 00:00"
+      },
+      {
+        "section": "Horaires",
+        "label": "Vendredi et samedi",
+        "value": "12:00 – 02:00"
+      },
+      {
+        "section": "Horaires",
+        "label": "Dernière commande en cuisine",
+        "value": "30 minutes avant la fermeture"
+      },
+      {
+        "section": "Paiement",
+        "label": "Moyens acceptés",
+        "value": "Espèces (AED), Visa, Mastercard, American Express, Apple Pay"
+      },
+      {
+        "section": "Paiement",
+        "label": "Frais de service",
+        "value": "10 % ajoutés automatiquement à l'addition"
+      },
+      {
+        "section": "Services",
+        "label": "Wifi",
+        "value": "Oui, gratuit"
+      },
+      {
+        "section": "Services",
+        "label": "Nom du réseau wifi",
+        "value": "LOOP_GUEST"
+      },
+      {
+        "section": "Services",
+        "label": "Mot de passe wifi",
+        "value": "loop2026test"
+      },
+      {
+        "section": "Services",
+        "label": "Réservation",
+        "value": "Oui, par téléphone ou WhatsApp ; recommandée le vendredi et le samedi soir"
+      },
+      {
+        "section": "Services",
+        "label": "Livraison",
+        "value": "Non"
+      },
+      {
+        "section": "Services",
+        "label": "Vente à emporter",
+        "value": "Oui, sauf cocktails"
+      },
+      {
+        "section": "Services",
+        "label": "Terrasse",
+        "value": "Oui, avec vue sur la marina"
+      },
+      {
+        "section": "Services",
+        "label": "Espace fumeurs",
+        "value": "Uniquement en terrasse ; pas de chicha"
+      },
+      {
+        "section": "Famille",
+        "label": "Enfants",
+        "value": "Bienvenus jusqu'à 21:00"
+      },
+      {
+        "section": "Famille",
+        "label": "Chaises hautes",
+        "value": "Oui"
+      },
+      {
+        "section": "Famille",
+        "label": "Menu enfant",
+        "value": "Non"
+      },
+      {
+        "section": "Alimentation",
+        "label": "Viande halal",
+        "value": "Oui, toute la viande servie est halal"
+      }
+    ],
+    "faq": [
+      {
+        "theme": "Animaux",
+        "question": "Les animaux sont-ils acceptés ?",
+        "answer": "Les chiens de petite taille sont acceptés en terrasse uniquement, tenus en laisse."
+      },
+      {
+        "theme": "Événements",
+        "question": "Peut-on apporter son propre gâteau d'anniversaire ?",
+        "answer": "Oui, avec des frais de découpe de 50 AED. Merci de le signaler au moment de la réservation."
+      },
+      {
+        "theme": "Événements",
+        "question": "Faites-vous quelque chose pour les anniversaires ?",
+        "answer": "Oui, sur demande à la réservation, nous servons un dessert avec une bougie, offert."
+      },
+      {
+        "theme": "Événements",
+        "question": "Accueillez-vous les groupes ?",
+        "answer": "Oui. À partir de 10 personnes, la réservation est obligatoire et un menu de groupe est proposé sur demande."
+      },
+      {
+        "theme": "Événements",
+        "question": "Peut-on privatiser le restaurant ?",
+        "answer": "Oui, du dimanche au jeudi uniquement. Contactez le manager par téléphone."
+      },
+      {
+        "theme": "Ambiance",
+        "question": "Diffusez-vous les matchs de football ?",
+        "answer": "Oui, les grands matchs (Ligue des champions, Coupe du monde) sont diffusés en terrasse."
+      },
+      {
+        "theme": "Ambiance",
+        "question": "Y a-t-il de la musique ?",
+        "answer": "Un DJ joue le vendredi et le samedi à partir de 21:00. Le reste du temps, musique d'ambiance."
+      },
+      {
+        "theme": "Ambiance",
+        "question": "Y a-t-il un code vestimentaire ?",
+        "answer": "Tenue décontractée chic. Les maillots de bain et tenues de plage ne sont pas acceptés le soir."
+      },
+      {
+        "theme": "Horaires",
+        "question": "Quels sont vos horaires pendant le Ramadan ?",
+        "answer": "Pendant le Ramadan, nous ouvrons à l'heure de l'iftar jusqu'à 02:00, avec un menu iftar spécial."
+      },
+      {
+        "theme": "Offres",
+        "question": "Avez-vous un happy hour ?",
+        "answer": "Oui, du dimanche au jeudi de 17:00 à 20:00 : tous les cocktails sont à 50 AED."
+      },
+      {
+        "theme": "Offres",
+        "question": "Proposez-vous un brunch ?",
+        "answer": "Non, nous ne proposons pas de brunch."
+      },
+      {
+        "theme": "Offres",
+        "question": "Avez-vous des cartes cadeaux ?",
+        "answer": "Oui, elles s'achètent sur place auprès de l'accueil."
+      },
+      {
+        "theme": "Offres",
+        "question": "Avez-vous un programme de fidélité ?",
+        "answer": "Non, pas pour le moment."
+      },
+      {
+        "theme": "Commande",
+        "question": "Peut-on modifier un plat (sans oignon, sauce à part) ?",
+        "answer": "Oui, dans la mesure du possible. Indiquez-le au serveur au moment de commander."
+      },
+      {
+        "theme": "Commande",
+        "question": "Peut-on choisir la cuisson de la viande ?",
+        "answer": "Oui, pour le Wagyu et le flank steak : saignant, à point ou bien cuit."
+      },
+      {
+        "theme": "Commande",
+        "question": "Combien de temps faut-il attendre ?",
+        "answer": "Comptez 15 à 25 minutes pour un plat principal, un peu plus le vendredi et le samedi soir."
+      },
+      {
+        "theme": "Commande",
+        "question": "Combien de temps peut-on garder la table ?",
+        "answer": "Le vendredi et le samedi soir, les tables sont réservées pour 2 heures. Sinon, pas de limite."
+      },
+      {
+        "theme": "Allergies",
+        "question": "Pouvez-vous garantir l'absence de traces d'allergènes ?",
+        "answer": "Non. Notre cuisine manipule des fruits à coque, du gluten, des crustacés et du sésame : nous ne pouvons pas garantir l'absence de traces."
+      },
+      {
+        "theme": "Régimes",
+        "question": "Avez-vous des plats végétariens ou vegan ?",
+        "answer": "Plusieurs plats sont végétariens. Les options vegan sont limitées : demandez au serveur, la cuisine peut adapter certains plats."
+      },
+      {
+        "theme": "Régimes",
+        "question": "Avez-vous des plats sans gluten ?",
+        "answer": "Nous n'avons pas de pâtes sans gluten. Certains plats n'en contiennent pas : consultez les allergènes indiqués sur la carte."
+      },
+      {
+        "theme": "Paiement",
+        "question": "Faut-il laisser un pourboire ?",
+        "answer": "Ce n'est pas obligatoire : 10 % de frais de service sont déjà ajoutés à l'addition."
+      },
+      {
+        "theme": "Paiement",
+        "question": "Peut-on avoir une facture ?",
+        "answer": "Oui, une facture avec TVA est disponible sur demande."
+      },
+      {
+        "theme": "Accès",
+        "question": "Comment venir au restaurant ?",
+        "answer": "Nous sommes sur la promenade de Dubai Marina, à 5 minutes à pied de la station de tram Marina (information de test)."
+      },
+      {
+        "theme": "Divers",
+        "question": "J'ai oublié un objet, que faire ?",
+        "answer": "Appelez le restaurant : les objets trouvés sont conservés 30 jours."
+      }
+    ],
+    "menu": [
+      {
+        "id": 1102,
+        "category": "Starters",
+        "category_order": 2,
+        "name": "BURRATA & HEIRLOOM TOMATOES",
+        "description": "Fresh, creamy burrata served with a colourful selection of ripe heirloom tomatoes, delicately marinated to enhance their natural sweetness. Drizzled with fragrant basil oil and aged balsamic glaze, then finished with crushed pistachios for a subtle crunch and nutty flavour.",
+        "price": 80.0,
+        "allergens": [
+          "Lait",
+          "Fruits à coque"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": true,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1106,
+        "category": "Starters",
+        "category_order": 2,
+        "name": "BEEF CARPACCIO",
+        "description": "Delicately thinly sliced premium Wagyu beef, served with fresh peppery arugula and delicate Parmesan shavings. Drizzled with an aromatic truffle dressing and topped with crispy capers for a burst of flavour and a perfectly balanced touch of saltiness and crunch.",
+        "price": 88.0,
+        "allergens": [
+          "Lait",
+          "Sulfites"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": false,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1103,
+        "category": "Starters",
+        "category_order": 2,
+        "name": "TUNA TARTARE",
+        "description": "Fresh yellowfin tuna, finely diced and delicately seasoned with a refreshing yuzu dressing. Served with creamy avocado, topped with crispy quinoa for a delicate crunch and finished with a fragrant blend of fresh herbs for a light, vibrant and perfectly balanced dish.",
+        "price": 92.0,
+        "allergens": [
+          "Soja",
+          "Poisson",
+          "Sésame"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": false,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1174,
+        "category": "Starters",
+        "category_order": 2,
+        "name": "ARANCINI",
+        "description": "Traditional Italian crispy rice balls, filled with a rich and slow-cooked beef ragù. Golden and crunchy on the outside, with a tender, flavourful centre. Served warm for an authentic taste of Sicily.",
+        "price": 58.0,
+        "allergens": [
+          "Œufs",
+          "Gluten"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": false,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1175,
+        "category": "Starters",
+        "category_order": 2,
+        "name": "CHICKEN LOLLIPOPS",
+        "description": "Crispy golden-fried chicken lollipops, marinated with ginger, garlic and aromatic spices, then tossed in a bold and flavourful Schezwan chilli sauce with soy, fresh onions and spring onions. A perfect balance of sweet, savoury and spicy flavours, finished with fresh coriander.",
+        "price": 80.0,
+        "allergens": [
+          "Sésame",
+          "Gluten",
+          "Œufs",
+          "Soja"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": false,
+        "spicy": true,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1177,
+        "category": "Salads",
+        "category_order": 3,
+        "name": "CHICKEN CAESAR SALAD",
+        "description": "Crisp romaine lettuce topped with tender grilled chicken breast, golden crunchy croutons and shaved aged cheese. Finished with a creamy homemade Caesar dressing, infused with anchovies for a rich, savoury flavour.",
+        "price": 85.0,
+        "allergens": [
+          "Gluten",
+          "Œufs",
+          "Lait",
+          "Moutarde",
+          "Poisson"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": false,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1178,
+        "category": "Salads",
+        "category_order": 3,
+        "name": "ASIAN SHRIMP SALAD",
+        "description": "Grilled prawns served over a colourful medley of julienned fresh vegetables, including zucchini, carrots, cucumber, Chinese cabbage and baby spinach. Tossed in a fragrant Asian sesame dressing with ginger, garlic, lime and a touch of honey, then finished with creamy mayonnaise, fresh coriander and toasted sesame seeds.",
+        "price": 100.0,
+        "allergens": [
+          "Sésame",
+          "Crustacés",
+          "Œufs",
+          "Soja"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": false,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1179,
+        "category": "Salads",
+        "category_order": 3,
+        "name": "MISO-GLAZED SALMON SALAD",
+        "description": "Oven-grilled Atlantic salmon glazed with a delicate sweet and savoury miso dressing, topped with toasted sesame seeds. Served over a refreshing mix of fluffy quinoa, crisp cucumber, sliced radishes, shaved fennel and fresh mango, then finished with fragrant mint, dill and a zesty citrus-miso vinaigrette. A vibrant fusion of fresh Mediterranean ingredients and Asian-inspired flavours.",
+        "price": 100.0,
+        "allergens": [
+          "Poisson",
+          "Soja",
+          "Sésame",
+          "Moutarde"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": false,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1180,
+        "category": "Salads",
+        "category_order": 3,
+        "name": "TRADITIONAL GREEK SALAD",
+        "description": "Mediterranean classic featuring ripe tomatoes, crisp cucumber, red onions and Kalamata olives, topped with generous slices of authentic Greek feta cheese. Drizzled with extra virgin olive oil, seasoned with aromatic oregano and finished with a touch of fresh lemon for a light and vibrant flavour.",
+        "price": 70.0,
+        "allergens": [
+          "Lait"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": true,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1107,
+        "category": "Pasta",
+        "category_order": 4,
+        "name": "TRUFFLE TAGLIATELLE",
+        "description": "Freshly made tagliatelle tossed in a velvety Parmesan cream sauce, delicately infused with the earthy aroma of black truffle and complemented by sautéed wild mushrooms. Finished with freshly grated Parmesan for a rich, indulgent flavour.",
+        "price": 110.0,
+        "allergens": [
+          "Gluten",
+          "Lait",
+          "Œufs"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": true,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1108,
+        "category": "Pasta",
+        "category_order": 4,
+        "name": "LOBSTER RAVIOLI",
+        "description": "Handcrafted pasta parcels filled with succulent lobster, served in a rich and creamy lobster bisque sauce, complemented by sweet cherry tomatoes and fresh chives for a delicate, aromatic finish.",
+        "price": 125.0,
+        "allergens": [
+          "Gluten",
+          "Lait",
+          "Œufs",
+          "Crustacés",
+          "Mollusques"
+        ],
+        "allergens_status": "declared",
+        "available": false,
+        "vegetarian": false,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1109,
+        "category": "Pasta",
+        "category_order": 4,
+        "name": "SPICY VODKA PENNE",
+        "description": "Al dente penne tossed in a rich, velvety tomato and vodka sauce, delicately infused with chili for a subtle kick. Topped with creamy, fresh stracciatella and fragrant basil leaves for the perfect balance of spice, creaminess and freshness.",
+        "price": 95.0,
+        "allergens": [
+          "Lait",
+          "Gluten"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": true,
+        "spicy": true,
+        "contains_alcohol": "Sauce à la vodka",
+        "variants": []
+      },
+      {
+        "id": 1111,
+        "category": "Pasta",
+        "category_order": 4,
+        "name": "SEAFOOD LINGUINE",
+        "description": "Fresh linguine tossed with a selection of fresh seafood, sautéed garlic and cherry tomatoes in a delicate white wine sauce. Finished with fresh parsley for a light, aromatic Mediterranean touch.",
+        "price": 115.0,
+        "allergens": [
+          "Mollusques",
+          "Poisson",
+          "Sulfites",
+          "Gluten"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": false,
+        "spicy": false,
+        "contains_alcohol": "Sauce au vin blanc",
+        "variants": []
+      },
+      {
+        "id": 1112,
+        "category": "Pasta",
+        "category_order": 4,
+        "name": "TRUFFLE GNOCCHIS",
+        "description": "Soft, pillowy potato gnocchi coated in a rich and velvety truffle cream sauce, paired with sautéed wild mushrooms and finished with freshly grated Parmesan for a deeply indulgent and earthy flavour.",
+        "price": 105.0,
+        "allergens": [
+          "Gluten",
+          "Lait",
+          "Œufs"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": true,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1181,
+        "category": "Pasta",
+        "category_order": 4,
+        "name": "CLASSIC BEEF LASAGNA",
+        "description": "Layers of tender pasta sheets generously filled with a slow-cooked beef Bolognese sauce, rich in tomatoes and aromatic herbs. Combined with a creamy béchamel sauce and topped with melted golden cheese, then oven-baked to perfection for a comforting Italian classic.",
+        "price": 120.0,
+        "allergens": [
+          "Gluten",
+          "Œufs",
+          "Lait"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": false,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1182,
+        "category": "Pasta",
+        "category_order": 4,
+        "name": "CREAMY ZUCCHINI & PARMESAN ORZO",
+        "description": "Delicate orzo pasta cooked to a perfectly creamy consistency with tender sautéed zucchini, infused with garlic and aromatic herbs. Enriched with a silky Parmesan cream sauce and finished with freshly grated Parmesan for a rich, comforting and flavourful Mediterranean dish.",
+        "price": 95.0,
+        "allergens": [
+          "Gluten",
+          "Lait"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": true,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1114,
+        "category": "Meat",
+        "category_order": 5,
+        "name": "LAMB CHOPS",
+        "description": "Tender lamb chops coated in a fragrant herb crust, grilled to perfection and served with roasted baby carrots. Accompanied by a vibrant homemade chimichurri sauce, bringing a fresh, zesty touch to this flavourful dish.",
+        "price": 162.0,
+        "allergens": [
+          "Sulfites",
+          "Moutarde"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": false,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1113,
+        "category": "Meat",
+        "category_order": 5,
+        "name": "WAGYU BEEF TENDERLOIN",
+        "description": "Premium Australian Wagyu beef, expertly grilled to your preferred doneness and served with silky smooth potato purée and a selection of seasonal vegetables. Finished with a rich, slow-reduced red wine jus for a perfectly balanced and refined flavour.",
+        "price": 195.0,
+        "allergens": [
+          "Sulfites",
+          "Lait"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": false,
+        "spicy": false,
+        "contains_alcohol": "Jus au vin rouge",
+        "variants": []
+      },
+      {
+        "id": 1115,
+        "category": "Meat",
+        "category_order": 5,
+        "name": "CHICKEN SUPRÊME",
+        "description": "Tender free-range chicken breast, delicately cooked to preserve its natural juiciness, served with a rich and velvety morel mushroom cream sauce. Accompanied by smooth truffle-infused mashed potatoes and fresh seasonal greens for an elegant and comforting dish.",
+        "price": 125.0,
+        "allergens": [
+          "Lait"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": false,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1183,
+        "category": "Meat",
+        "category_order": 5,
+        "name": "FLANK STEAK & FRENCH FRIES",
+        "description": "Tender and flavourful flank steak, grilled to perfection and served with golden, crispy French fries. Accompanied by a rich and savoury homemade sauce for a deliciously satisfying take on a French bistro classic.",
+        "price": 120.0,
+        "allergens": [],
+        "allergens_status": "unknown",
+        "available": true,
+        "vegetarian": false,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1116,
+        "category": "Fish & Seafood",
+        "category_order": 6,
+        "name": "GRILLED SEABASS",
+        "description": "Fresh Mediterranean seabass, expertly grilled to achieve a delicate, flaky texture and a beautifully crisp skin. Served with a fragrant lemon and herb sauce, accompanied by a selection of seasonal roasted vegetables for a light and refreshing Mediterranean experience.",
+        "price": 145.0,
+        "allergens": [
+          "Poisson",
+          "Sulfites"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": false,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1117,
+        "category": "Fish & Seafood",
+        "category_order": 6,
+        "name": "KING PRAWNS",
+        "description": "Succulent king prawns, grilled to perfection and generously coated in a rich garlic butter sauce. Finished with a squeeze of fresh lemon and a fragrant blend of herbs, bringing out the prawns’ natural sweetness with a delicate balance of richness and freshness.",
+        "price": 155.0,
+        "allergens": [
+          "Lait",
+          "Crustacés"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": false,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1118,
+        "category": "Fish & Seafood",
+        "category_order": 6,
+        "name": "MISO GLAZED SALMON",
+        "description": "Premium Atlantic salmon, oven-roasted to perfection and coated in a delicate sweet and savoury miso glaze. Served with fluffy quinoa and tender bok choy, then finished with toasted sesame seeds for a subtle nutty flavour and an Asian-inspired touch.",
+        "price": 135.0,
+        "allergens": [
+          "Poisson",
+          "Sésame",
+          "Soja"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": false,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1176,
+        "category": "Sides",
+        "category_order": 7,
+        "name": "CREAMY MASHED POTATOES",
+        "description": "Smooth and buttery mashed potatoes, delicately whipped to a creamy consistency and finished with a touch of butter and seasoning for a comforting, classic side dish.",
+        "price": 26.0,
+        "allergens": [
+          "Lait"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": true,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1189,
+        "category": "Sides",
+        "category_order": 7,
+        "name": "FRENCH FRIES",
+        "description": "Golden, crispy fries, freshly prepared and fried to perfection, with a fluffy centre and a lightly salted finish. The perfect side to complement any main course.",
+        "price": 20.0,
+        "allergens": [],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": true,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1190,
+        "category": "Sides",
+        "category_order": 7,
+        "name": "SEASONAL VEGETABLES",
+        "description": "A colourful selection of fresh seasonal vegetables, lightly sautéed or roasted to perfection with extra virgin olive oil and aromatic herbs, preserving their natural flavours and delicate textures.",
+        "price": 30.0,
+        "allergens": [],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": true,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1131,
+        "category": "Desserts",
+        "category_order": 8,
+        "name": "SUNDAE",
+        "description": "Creamy vanilla ice cream served in a classic sundae style, topped with a generous drizzle of rich chocolate or caramel sauce and finished with delicate crunchy toppings for a delightful touch of sweetness.",
+        "price": 30.0,
+        "allergens": [],
+        "allergens_status": "unknown",
+        "available": true,
+        "vegetarian": true,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1184,
+        "category": "Desserts",
+        "category_order": 8,
+        "name": "CLASSIC VANILLA CRÈME BRÛLÉE",
+        "description": "A silky-smooth vanilla-infused custard, delicately baked to perfection and topped with a thin layer of caramelised sugar, creating a beautifully crisp golden crust. A timeless French dessert combining rich creaminess with the delicate sweetness of vanilla.",
+        "price": 50.0,
+        "allergens": [
+          "Œufs",
+          "Lait"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": true,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1185,
+        "category": "Desserts",
+        "category_order": 8,
+        "name": "FRESH FRUIT SALAD & ICE CREAM",
+        "description": "A colourful selection of freshly cut seasonal fruits, bursting with natural sweetness and freshness, served with a scoop of creamy vanilla ice cream for a refreshing and delightful finish.",
+        "price": 55.0,
+        "allergens": [
+          "Lait"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": true,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1186,
+        "category": "Desserts",
+        "category_order": 8,
+        "name": "TRADITIONAL KÜNEFE",
+        "description": "A beloved Middle Eastern dessert made with delicate shredded filo pastry, layered with soft, stretchy melted cheese and baked until beautifully golden and crispy. Drizzled with fragrant sugar syrup and finished with crushed pistachios for a perfect balance of sweetness, crunch and rich flavour.",
+        "price": 50.0,
+        "allergens": [
+          "Fruits à coque",
+          "Gluten",
+          "Lait"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": true,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1187,
+        "category": "Desserts",
+        "category_order": 8,
+        "name": "PASSION FRUIT PANNA COTTA",
+        "description": "A silky and delicate Italian vanilla-infused cream dessert, gently set to achieve a smooth, velvety texture. Topped with a vibrant passion fruit coulis, bringing a refreshing tropical sweetness and a subtle tangy finish.",
+        "price": 38.0,
+        "allergens": [
+          "Lait"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": null,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1188,
+        "category": "Desserts",
+        "category_order": 8,
+        "name": "CLASSIC CHOCOLATE MOUSSE",
+        "description": "A rich and indulgent chocolate mousse, delicately whipped to achieve a light, airy texture with an intense cocoa flavour. Smooth, velvety and perfectly balanced, this timeless dessert is a chocolate lover's delight.",
+        "price": 40.0,
+        "allergens": [
+          "Lait",
+          "Œufs"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": true,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1191,
+        "category": "Cocktails",
+        "category_order": 9,
+        "name": "BURJ SUNSET",
+        "description": "Vodka, passion fruit, vanilla, lime, Prosecco.",
+        "price": 75.0,
+        "allergens": [
+          "Sulfites"
+        ],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": true,
+        "spicy": false,
+        "contains_alcohol": "Cocktail",
+        "variants": []
+      },
+      {
+        "id": 1192,
+        "category": "Cocktails",
+        "category_order": 9,
+        "name": "ARABIAN NIGHTS",
+        "description": "Spiced rum, date syrup, orange bitters, smoked cinnamon.",
+        "price": 75.0,
+        "allergens": [],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": true,
+        "spicy": false,
+        "contains_alcohol": "Cocktail",
+        "variants": []
+      },
+      {
+        "id": 1193,
+        "category": "Cocktails",
+        "category_order": 9,
+        "name": "DESERT BLOSSOM",
+        "description": "Gin, hibiscus, pomegranate, tonic.",
+        "price": 70.0,
+        "allergens": [],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": true,
+        "spicy": false,
+        "contains_alcohol": "Cocktail",
+        "variants": []
+      },
+      {
+        "id": 1194,
+        "category": "Cocktails",
+        "category_order": 9,
+        "name": "EMIRATES MULE",
+        "description": "Vodka, ginger beer, fresh lime, mint, Arabian spices.",
+        "price": 70.0,
+        "allergens": [],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": true,
+        "spicy": false,
+        "contains_alcohol": "Cocktail",
+        "variants": []
+      },
+      {
+        "id": 1195,
+        "category": "Mocktails",
+        "category_order": 10,
+        "name": "OASIS FIZZ",
+        "description": "Pomegranate, lime, mint, soda.",
+        "price": 48.0,
+        "allergens": [],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": true,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1196,
+        "category": "Mocktails",
+        "category_order": 10,
+        "name": "MANGO BREEZE",
+        "description": "Mango, passion fruit, orange, tonic.",
+        "price": 48.0,
+        "allergens": [],
+        "allergens_status": "declared",
+        "available": false,
+        "vegetarian": true,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1197,
+        "category": "Mocktails",
+        "category_order": 10,
+        "name": "DATE COOLER",
+        "description": "Date syrup, coconut, lime.",
+        "price": 46.0,
+        "allergens": [],
+        "allergens_status": "unknown",
+        "available": true,
+        "vegetarian": true,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1198,
+        "category": "Mocktails",
+        "category_order": 10,
+        "name": "BERRY GARDEN",
+        "description": "Mixed berries, basil, lemon, soda.",
+        "price": 48.0,
+        "allergens": [],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": true,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1199,
+        "category": "Soft drinks",
+        "category_order": 11,
+        "name": "Still Water",
+        "description": "(500ml)",
+        "price": 20.0,
+        "allergens": [],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": true,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1200,
+        "category": "Soft drinks",
+        "category_order": 11,
+        "name": "Sparkling Water",
+        "description": "(500ml)",
+        "price": 20.0,
+        "allergens": [],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": true,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1201,
+        "category": "Soft drinks",
+        "category_order": 11,
+        "name": "Coke",
+        "description": "Regular or Zero (500ml)",
+        "price": 30.0,
+        "allergens": [],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": true,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      },
+      {
+        "id": 1202,
+        "category": "Soft drinks",
+        "category_order": 11,
+        "name": "FRESH JUICE",
+        "description": "Choice of freshly squeezed Apple, Pomelo, Orange, Pineapple or Lemon & Lime juice.",
+        "price": 32.0,
+        "allergens": [],
+        "allergens_status": "declared",
+        "available": true,
+        "vegetarian": true,
+        "spicy": false,
+        "contains_alcohol": false,
+        "variants": []
+      }
+    ]
+  },
+  "history": [],
+  "message": "Bonjour ! Que me conseillez-vous comme entrée végétarienne ?",
+  "moment": "2026-11-20T13:00:00+04:00",
+  "context_version": "test-csv-101"
+}

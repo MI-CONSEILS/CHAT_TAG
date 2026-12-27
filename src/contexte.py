@@ -6,11 +6,10 @@ la question du client et la bonne information.
 """
 import re
 
-DEVISES = {"DZD": "DA", "AED": "AED"}
+DEVISES = {"DZD": "DA", "AED": "AED", "EUR": "€"}
 
 
-def devise_affichee(menu):
-    code = menu["devise"].iloc[0] if len(menu) else ""
+def devise_affichee(code):
     return DEVISES.get(code, code)
 
 
@@ -39,37 +38,48 @@ def _ligne_plat(plat, devise, descriptions):
     alcool = plat["contient_alcool"]
     attributs = [f"végétarien : {plat['vegetarien'] or 'non renseigné'}",
                  f"épicé : {plat['epice'] or 'non renseigné'}",
-                 "alcool : " + ("non" if alcool in ("", "non") else f"oui ({alcool})")]
+                 "alcool : " + ("non" if alcool in ("", "non") else "oui" if alcool == "oui" else f"oui ({alcool})")]
     description = plat["description"] if descriptions == "completes" else _premiere_phrase(plat["description"])
-    return (f"- {plat['nom']} — {_prix(plat['prix'])} {devise} | {' | '.join(attributs)}"
-            f"\n  Allergènes : {_allergenes(plat)}\n  {description}")
+    ligne = (f"- {plat['nom']} — {_prix(plat['prix'])} {devise} | {' | '.join(attributs)}"
+             f"\n  Allergènes : {_allergenes(plat)}\n  {description}")
+    variantes = plat.get("variantes") or []
+    if variantes:
+        ligne += "\n  Variantes : " + ", ".join(f"{v['nom']} {_prix(v['prix'])} {devise}" for v in variantes)
+    return ligne
+
+
+def _grouper(lignes, cle):
+    """Regroupe en gardant l'ordre de première apparition (comme pandas groupby(sort=False))."""
+    groupes = {}
+    for l in lignes:
+        groupes.setdefault(l[cle], []).append(l)
+    return groupes.items()
 
 
 def construire_contexte(donnees, restaurant_id, descriptions="completes"):
     menu = donnees.menu(restaurant_id)
     fiche = donnees.fiche(restaurant_id)
     faq = donnees.faq(restaurant_id)
-    devise = devise_affichee(menu)
+    devise = devise_affichee(donnees.devise(restaurant_id))
     blocs = []
 
     blocs.append("## INFORMATIONS PRATIQUES")
-    for rubrique, groupe in fiche.groupby("rubrique", sort=False):
+    for rubrique, groupe in _grouper(fiche, "rubrique"):
         blocs.append(f"### {rubrique}")
-        blocs += [f"- {l['information']} : {l['valeur']}" for _, l in groupe.iterrows()]
+        blocs += [f"- {l['information']} : {l['valeur']}" for l in groupe]
 
     blocs.append("\n## QUESTIONS FRÉQUENTES (réponses du restaurant)")
-    blocs += [f"- Q : {l['question']}\n  R : {l['reponse']}" for _, l in faq.iterrows()]
+    blocs += [f"- Q : {l['question']}\n  R : {l['reponse']}" for l in faq]
 
-    disponibles = menu[menu["disponible"].str.lower() != "non"]
-    indisponibles = menu[menu["disponible"].str.lower() == "non"]
+    disponibles = [p for p in menu if p["disponible"].lower() != "non"]
+    indisponibles = [p for p in menu if p["disponible"].lower() == "non"]
     blocs.append(f"\n## CARTE DISPONIBLE AUJOURD'HUI (prix en {devise})")
-    for categorie, groupe in disponibles.sort_values("ordre_categorie", key=lambda s: s.astype(int),
-                                                     kind="stable").groupby("categorie", sort=False):
+    for categorie, groupe in _grouper(sorted(disponibles, key=lambda p: int(p["ordre_categorie"])), "categorie"):
         blocs.append(f"### {categorie}")
-        blocs += [_ligne_plat(p, devise, descriptions) for _, p in groupe.iterrows()]
+        blocs += [_ligne_plat(p, devise, descriptions) for p in groupe]
 
-    if len(indisponibles):
+    if indisponibles:
         blocs.append("\n## PLATS INDISPONIBLES AUJOURD'HUI (ne jamais les proposer ; "
                      "si le client les demande, dire qu'ils ne sont pas disponibles aujourd'hui)")
-        blocs += [f"- {n}" for n in indisponibles["nom"]]
+        blocs += [f"- {p['nom']}" for p in indisponibles]
     return "\n".join(blocs)
