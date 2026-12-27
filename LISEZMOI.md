@@ -125,10 +125,15 @@ config.yaml               réglages
 chat_terminal.py          discussion dans le terminal
 interface.py              interface web Gradio
 donnees/                  menus, fiches restaurants, FAQ (données de test)
-src/donnees.py            seule porte d'accès aux données (plus tard : l'API The Tag)
+src/donnees.py            seule porte d'accès aux données : CSV (Donnees) ou JSON du backend (DonneesPayload)
 src/contexte.py           construit le bloc « informations du restaurant »
 src/prompt_systeme.md     les principes donnés au modèle
-src/llm.py                appel à Ollama
+src/llm.py                appel au modèle : Ollama (PC) ou Amazon Bedrock (Lambda)
+handler.py                point d'entrée de la Lambda AWS
+lambda/test-event.json    événement d'exemple (Loop) pour tester la Lambda
+scripts/construire_lambda.sh   construit dist/thetag-chatbot-lambda.zip
+scripts/csv_vers_evenement.py  restaurant des CSV → événement Lambda
+tests/test_lambda.py      tests automatiques de la Lambda (Bedrock simulé)
 src/garde_fous.py         vérifications après la réponse
 src/chatbot.py            assemble le tout
 tests/questions_test.xlsx les 220 questions (onglet « legende » : explication des colonnes)
@@ -144,3 +149,70 @@ tests/analyser.py         résumé et comparaison
 - **Les contrôles automatiques ne voient pas tout.** Par exemple, si le modèle dit qu'un plat de saumon est végétarien, il n'y a aucun mot interdit dans la réponse : seule ta relecture le repère.
 - **192 questions sur 220 sont en français.** Ajoute des questions en anglais, en darija et en arabe, idéalement écrites par d'autres personnes, sans avoir lu la FAQ.
 - **Toutes les données de Loop autres que le menu sont inventées pour le test.**
+
+## Production : la Lambda AWS (Amazon Bedrock)
+
+En production, le chatbot tourne dans une **Lambda AWS** qui appelle **Amazon Bedrock** (modèle Amazon Nova Micro pour le POC). Le backend The Tag l'appelle avec `Lambda::invoke`.
+
+- La Lambda ne stocke rien et ne lit aucune base : le backend lui envoie à chaque message les données du restaurant scanné.
+- Le code est le même que sur PC : seuls `src/donnees.py` (`DonneesPayload`) et `src/llm.py` (Bedrock) changent de source.
+- **Une carte modifiée est prise en compte dès le message suivant** : aucun entraînement, aucun index à reconstruire. Le prompt est reconstruit à chaque appel ; le seul cache est celui du backend, vidé à chaque modification de la carte.
+
+### Construire et tester
+
+```
+python -m unittest tests.test_lambda -v      tests (Bedrock simulé, il faut boto3 : pip install boto3)
+bash scripts/construire_lambda.sh            → dist/thetag-chatbot-lambda.zip (aucune dépendance à embarquer)
+python scripts/csv_vers_evenement.py 102 "Vous avez du couscous ?" > lambda/autre-event.json
+```
+
+Réglages de la Lambda : runtime Python 3.12, handler `handler.lambda_handler`, variables `BEDROCK_MODEL_ID`, `BEDROCK_REGION`, `LOG_LEVEL`. L'infrastructure est décrite dans l'issue backend #624.
+
+Pour **évaluer Nova Micro depuis le PC** (les 220 questions), mets `fournisseur: bedrock` dans `config.yaml` (identifiants AWS avec le droit `bedrock:Converse`), puis lance `python tests/evaluer.py` comme d'habitude.
+
+### Contrat de la Lambda (v1)
+
+Événement envoyé par le backend :
+
+```json
+{
+  "restaurant": {
+    "id": 101, "name": "Loop", "city": "Dubaï", "currency": "AED", "serves_alcohol": true,
+    "practical_info": [{"section": "Horaires", "label": "Vendredi", "value": "12:00 – 01:00"}],
+    "faq": [{"theme": "Animaux", "question": "Les animaux sont-ils acceptés ?", "answer": "…"}],
+    "menu": [{
+      "id": 1102, "category": "Starters", "category_order": 2, "name": "BURRATA & HEIRLOOM TOMATOES",
+      "description": "…", "price": 80.0,
+      "allergens": ["Lait", "Fruits à coque"], "allergens_status": "declared",
+      "available": true, "vegetarian": true, "spicy": false, "contains_alcohol": false,
+      "variants": [{"name": "Grande", "price": 95.0}]
+    }],
+    "unavailable": []
+  },
+  "history": [{"role": "user", "content": "…"}, {"role": "assistant", "content": "…"}],
+  "message": "Que me conseillez-vous ?",
+  "moment": "2026-11-20T13:00:00+04:00",
+  "context_version": "sha1-du-contexte"
+}
+```
+
+| Champ | Règle |
+|---|---|
+| `allergens_status` | `declared` : la liste `allergens` fait foi (vide = « aucun allergène déclaré »). Absent ou `unknown` : allergènes **inconnus**, le chatbot ne garantit jamais rien. |
+| `available` | `false` (ou plat placé dans `unavailable`) : le plat est listé comme indisponible, jamais proposé. |
+| `vegetarian`, `spicy` | `true` / `false` / `null` (non renseigné). `spicy` accepte aussi un niveau (0 = non). |
+| `contains_alcohol` | `true` / `false` / `null`, ou un texte (« Sauce au vin blanc »). `null` est traité comme « sans alcool ». |
+| `practical_info` | Horaires, paiement, accès… déjà mis en forme par le backend (une ligne = une information). |
+| `moment` | Heure locale du restaurant, ISO 8601 avec fuseau. |
+| `message` | 1 000 caractères au maximum. `history` : 20 messages au maximum (le chatbot garde les 6 derniers). |
+
+Réponse :
+
+```json
+{"ok": true, "reply": "…", "alerts": [{"type": "…", "gravite": "…", "detail": "…"}], "retried": false,
+ "model": "amazon.nova-micro-v1:0", "tokens_in": 6100, "tokens_out": 90, "duration_ms": 1400,
+ "context_version": "sha1-du-contexte"}
+```
+
+En cas d'erreur, la Lambda répond toujours un JSON : `{"ok": false, "error": "invalid_request" | "model_error" | "internal_error", "message": "…"}`. Les journaux CloudWatch ne contiennent jamais le texte des messages des clients.
+

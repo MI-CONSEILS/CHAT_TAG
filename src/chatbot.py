@@ -8,8 +8,6 @@
 from datetime import datetime
 from pathlib import Path
 
-import yaml
-
 from .contexte import construire_contexte, devise_affichee
 from .donnees import Donnees
 from .garde_fous import Verificateur
@@ -22,8 +20,13 @@ MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août
 
 
 def charger_config(chemin=RACINE / "config.yaml"):
+    import yaml  # seulement pour le mode local : la Lambda passe sa configuration directement
+
     with open(chemin, encoding="utf-8") as f:
-        return yaml.safe_load(f)
+        config = yaml.safe_load(f)
+    if config.get("fournisseur") == "bedrock":
+        config["modele"] = config["bedrock_model_id"]  # nom du modèle affiché et utilisé dans les résultats
+    return config
 
 
 def moment_en_texte(moment):
@@ -31,34 +34,34 @@ def moment_en_texte(moment):
 
 
 class Chatbot:
-    def __init__(self, config=None, racine=RACINE):
+    def __init__(self, config=None, racine=RACINE, donnees=None):
+        """donnees : une source de données (Donnees ou DonneesPayload). Par défaut : les CSV de config.yaml."""
         self.racine = Path(racine)
         self.config = config or charger_config(self.racine / "config.yaml")
-        self.donnees = Donnees(self.racine / self.config["dossier_donnees"])
+        self.donnees = donnees or Donnees(self.racine / self.config["dossier_donnees"])
         self.verificateur = Verificateur(self.donnees)
         self.modele_prompt = (self.racine / "src" / "prompt_systeme.md").read_text(encoding="utf-8")
-        self._prompts = {}
 
     def restaurants(self):
         return self.donnees.restaurants()
 
     def prompt_systeme(self, restaurant_id):
-        """Principes + informations du restaurant. Identique d'une question à l'autre pour un même
-        restaurant : Ollama le garde alors en mémoire et ne le relit pas à chaque fois."""
+        """Principes + informations du restaurant, reconstruits à chaque appel à partir des données :
+        une carte modifiée est prise en compte dès le message suivant (aucun cache ici ; le backend
+        gère le sien). Le texte reste identique tant que la carte ne change pas, donc le modèle
+        peut toujours réutiliser sa lecture précédente."""
         rid = int(restaurant_id)
-        if rid not in self._prompts:
-            d = self.donnees
-            alcool = d.info(rid, "Alcool servi").lower().startswith("oui")
-            regle = ("propose des boissons sans alcool par défaut ; ne propose de l'alcool que si le client en demande. "
-                     "Certains plats sont cuisinés avec de l'alcool (indiqué sur la carte) : signale-le à un client "
-                     "qui évite l'alcool." if alcool else
-                     "ce restaurant ne sert aucun alcool ; si on t'en demande, dis-le poliment et propose une boisson "
-                     "de la carte.")
-            self._prompts[rid] = self.modele_prompt.format(
-                nom=d.info(rid, "Nom"), ville=d.info(rid, "Ville"),
-                devise=devise_affichee(d.menu(rid)), regle_alcool=regle,
-                contexte=construire_contexte(d, rid, self.config.get("descriptions", "completes")))
-        return self._prompts[rid]
+        d = self.donnees
+        alcool = d.info(rid, "Alcool servi").lower().startswith("oui")
+        regle = ("propose des boissons sans alcool par défaut ; ne propose de l'alcool que si le client en demande. "
+                 "Certains plats sont cuisinés avec de l'alcool (indiqué sur la carte) : signale-le à un client "
+                 "qui évite l'alcool." if alcool else
+                 "ce restaurant ne sert aucun alcool ; si on t'en demande, dis-le poliment et propose une boisson "
+                 "de la carte.")
+        return self.modele_prompt.format(
+            nom=d.info(rid, "Nom"), ville=d.info(rid, "Ville"),
+            devise=devise_affichee(d.devise(rid)), regle_alcool=regle,
+            contexte=construire_contexte(d, rid, self.config.get("descriptions", "completes")))
 
     def taille_prompt(self, restaurant_id):
         """Estimation grossière du nombre de tokens du prompt (≈ 3,2 caractères par token)."""

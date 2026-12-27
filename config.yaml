@@ -1,5 +1,12 @@
 # Réglages du chatbot The Tag — version 2 (contexte complet)
 
+# Fournisseur du modèle : ollama (sur ce PC) ou bedrock (Amazon Bedrock, comme la Lambda).
+# Avec bedrock, il faut des identifiants AWS avec le droit bedrock:Converse (profil AWS par défaut).
+fournisseur: ollama
+bedrock_model_id: eu.amazon.nova-micro-v1:0   # à confirmer par l'équipe DevOps (région / profil d'inférence)
+bedrock_region: eu-west-3
+max_tokens: 800            # longueur maximale d'une réponse (Bedrock)
+
 # Modèle et Ollama
 modele: qwen3:4b-instruct-2507-q4_K_M   # Qwen3 4B sans réflexion (la version « thinking » écrit ~1 500 mots avant de répondre)
 ollama_url: http://localhost:11434

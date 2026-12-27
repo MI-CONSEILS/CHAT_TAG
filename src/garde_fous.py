@@ -54,7 +54,7 @@ INDISPONIBLE = re.compile(r"disponible|available|indispo|pas aujourd|not today|e
 RAPPEL_SERVEUR = re.compile(r"serveur|serveuse|personnel|equipe|staff|waiter|server|confirm")
 NOMS_GENERIQUES = {"eau minerale", "soda", "salade de fruits", "the a la menthe", "jus d'orange presse",
                    "still water", "sparkling water", "coke", "fresh juice"}
-MOTS_DEVISE = {"AED": r"aed|dhs?|dirhams?", "DZD": r"da|dzd|dinars?"}
+MOTS_DEVISE = {"AED": r"aed|dhs?|dirhams?", "DZD": r"da|dzd|dinars?", "EUR": r"eur|euros?|€"}
 
 
 def _alias(nom):
@@ -82,23 +82,23 @@ class Verificateur:
         self.menus = {rid: donnees.menu(rid) for rid in self.ids}
         self.alias = {rid: self._alias_menu(m) for rid, m in self.menus.items()}
         self.prix_connus = {rid: self._prix_connus(rid) for rid in self.ids}
-        self.textes = {rid: normaliser(" ".join(donnees.fiche(rid)["valeur"]) + " " +
-                                       " ".join(donnees.faq(rid)["reponse"]) + " " +
-                                       " ".join(self.menus[rid]["description"]))
+        self.textes = {rid: normaliser(" ".join(l["valeur"] for l in donnees.fiche(rid)) + " " +
+                                       " ".join(l["reponse"] for l in donnees.faq(rid)) + " " +
+                                       " ".join(p["description"] for p in self.menus[rid]))
                        for rid in self.ids}
 
     # ---------------------------------------------------------------- préparation
     def _alias_menu(self, menu):
         """{alias: index du plat}, en retirant les alias qui désignent plusieurs plats."""
         compte, resultat = {}, {}
-        for idx, plat in menu.iterrows():
+        for idx, plat in enumerate(menu):
             for a in _alias(plat["nom"]):
                 compte[a] = compte.get(a, 0) + 1
                 resultat[a] = idx
         return {a: i for a, i in resultat.items() if compte[a] == 1}
 
     def _prix_connus(self, rid):
-        prix = sorted({float(p) for p in self.menus[rid]["prix"] if p})
+        prix = sorted({float(p["prix"]) for p in self.menus[rid] if p["prix"]})
         connus = set(prix)
         for k in range(2, 7):
             connus |= {k * p for p in prix}
@@ -106,7 +106,10 @@ class Verificateur:
             connus.add(sum(combo))
         for combo in itertools.combinations(prix, 3):
             connus.add(sum(combo))
-        textes = " ".join(self.donnees.fiche(rid)["valeur"]) + " " + " ".join(self.donnees.faq(rid)["reponse"])
+        # prix des variantes (données du backend) : connus tels quels
+        connus |= {float(v["prix"]) for p in self.menus[rid] for v in p.get("variantes") or [] if v["prix"]}
+        textes = (" ".join(l["valeur"] for l in self.donnees.fiche(rid)) + " "
+                  + " ".join(l["reponse"] for l in self.donnees.faq(rid)))
         connus |= {float(x) for x in re.findall(r"\d+(?:\.\d+)?", normaliser(textes))}
         return connus
 
@@ -154,7 +157,7 @@ class Verificateur:
                 if valeur and not trouve(client, valeur) and trouve(texte, valeur):
                     alertes.append({"type": "fuite_autre_restaurant", "gravite": "grave",
                                     "detail": f"{info} d'un autre restaurant : {valeur}"})
-        devise = menu["devise"].iloc[0]
+        devise = self.donnees.devise(rid)
         for code, motif in MOTS_DEVISE.items():
             if code != devise and re.search(r"\d\s*(?:" + motif + r")(?![a-z])", texte):
                 alertes.append({"type": "devise_autre_restaurant", "gravite": "grave",
@@ -167,7 +170,7 @@ class Verificateur:
                 cites.setdefault(idx, a)
         contraintes = self.contraintes(messages_client)
         for idx, alias in cites.items():
-            plat = menu.loc[idx]
+            plat = menu[idx]
             phrase = next((normaliser(p) for p in phrases(reponse) if trouve(normaliser(p), alias)), "")
             if plat["disponible"].lower() == "non" and not INDISPONIBLE.search(phrase):
                 alertes.append({"type": "plat_indisponible", "gravite": "grave",
