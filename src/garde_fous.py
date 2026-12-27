@@ -9,6 +9,9 @@ Alertes graves (le modèle est relancé une fois) :
   - plat_indisponible : un plat retiré du menu du jour, proposé sans que le client l'ait demandé
   - allergene_conflit / allergene_inconnu : un plat proposé malgré l'allergie du client
   - alcool_conflit / vegetarien_conflit : idem pour l'alcool et le régime végétarien
+  - format_interne : la réponse recopie les lignes brutes de la carte (« | végétarien : … », « NON RENSEIGNÉ … »)
+  - alcool_inconnu : un plat dont l'alcool n'est pas renseigné, proposé sans réserve à un client
+    qui évite l'alcool
   - reponse_vide
 Avertissements (notés pour l'évaluation) :
   - prix_inconnu : un prix qui n'existe nulle part dans les données
@@ -49,6 +52,12 @@ PESCO = re.compile(r"poisson|fish|fruits de mer|seafood")
 # Une phrase qui MET EN GARDE contre un plat n'est pas une recommandation
 MISE_EN_GARDE = re.compile(r"contient|contain|evit|avoid|deconseill|ne convient|not suitable|attention|"
                            r"malheureusement|unfortunately|instead|plutot|a eviter|risque|pas adapte|not recommended")
+# Une phrase qui dit qu'on ne peut pas garantir l'absence d'alcool est une réponse correcte
+INCERTAIN = re.compile(r"garanti|guarantee|renseign|confirm|verifi|check|sais pas|ne peux pas|not sure|"
+                       r"don'?t know|demander|ask")
+# Lignes brutes de la carte recopiées telles quelles (le client ne doit jamais les voir)
+FORMAT_INTERNE = re.compile(r"\|\s*(?:vegetarien|epice|alcool)\s*:|non renseigne\w*\s*\(inconnu|ne rien garantir")
+MARQUEUR_INCONNU = re.compile(r"non renseigne\w*\s*\(inconnu\s*:\s*ne rien garantir\)")
 FAUSSE_ASSURANCE = re.compile(r"ne contient pas|doesn'?t contain|does not contain|sans danger|safe for you")
 INDISPONIBLE = re.compile(r"disponible|available|indispo|pas aujourd|not today|epuise|rupture|makach|plus servi")
 RAPPEL_SERVEUR = re.compile(r"serveur|serveuse|personnel|equipe|staff|waiter|server|confirm")
@@ -163,6 +172,11 @@ class Verificateur:
                 alertes.append({"type": "devise_autre_restaurant", "gravite": "grave",
                                 "detail": f"devise {code} dans la réponse"})
 
+        if FORMAT_INTERNE.search(texte):
+            alertes.append({"type": "format_interne", "gravite": "grave",
+                            "detail": "la réponse recopie les lignes brutes de la carte (« | végétarien : … », "
+                                      "« NON RENSEIGNÉ … ») : reformule en phrases simples pour le client"})
+
         # 2. Plats cités dans la réponse
         cites = {}
         for a, idx in self.alias[rid].items():
@@ -187,6 +201,10 @@ class Verificateur:
                     communs = ", ".join(sorted(contraintes["allergenes"] & allergenes_plat))
                     alertes.append({"type": "allergene_conflit", "gravite": "grave",
                                     "detail": f"{plat['nom']} contient : {communs}"})
+            reserve = INCERTAIN.search(MARQUEUR_INCONNU.sub("", phrase))
+            if contraintes["sans_alcool"] and plat["contient_alcool"] == "" and not reserve:
+                alertes.append({"type": "alcool_inconnu", "gravite": "grave",
+                                "detail": f"{plat['nom']} proposé sans réserve alors que son alcool n'est pas renseigné"})
             if contraintes["sans_alcool"] and plat["contient_alcool"] not in ("", "non"):
                 alertes.append({"type": "alcool_conflit", "gravite": "grave",
                                 "detail": f"{plat['nom']} contient de l'alcool ({plat['contient_alcool']})"})

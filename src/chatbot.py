@@ -52,12 +52,19 @@ class Chatbot:
         peut toujours réutiliser sa lecture précédente."""
         rid = int(restaurant_id)
         d = self.donnees
-        alcool = d.info(rid, "Alcool servi").lower().startswith("oui")
-        regle = ("propose des boissons sans alcool par défaut ; ne propose de l'alcool que si le client en demande. "
-                 "Certains plats sont cuisinés avec de l'alcool (indiqué sur la carte) : signale-le à un client "
-                 "qui évite l'alcool." if alcool else
-                 "ce restaurant ne sert aucun alcool ; si on t'en demande, dis-le poliment et propose une boisson "
-                 "de la carte.")
+        alcool = d.info(rid, "Alcool servi").strip().lower()
+        if alcool.startswith("oui"):
+            regle = ("propose des boissons sans alcool par défaut ; ne propose de l'alcool que si le client en demande. "
+                     "Certains plats sont cuisinés avec de l'alcool (indiqué sur la carte) : signale-le à un client "
+                     "qui évite l'alcool.")
+        elif alcool.startswith("non"):
+            regle = ("ce restaurant ne sert aucun alcool ; si on t'en demande, dis-le poliment et propose une boisson "
+                     "de la carte.")
+        else:
+            # Non renseigné (backend : serves_alcohol null) : ne rien affirmer dans un sens ou dans l'autre.
+            regle = ("on ne sait pas si ce restaurant sert de l'alcool : ne l'affirme pas et ne le nie pas. Propose "
+                     "les boissons de la carte et invite le client à demander au personnel. Pour un plat dont "
+                     "l'alcool est « non renseigné », dis que tu ne peux pas garantir qu'il est sans alcool.")
         return self.modele_prompt.format(
             nom=d.info(rid, "Nom"), ville=d.info(rid, "Ville"),
             devise=devise_affichee(d.devise(rid)), regle_alcool=regle,

@@ -20,6 +20,8 @@ sys.modules["yaml"] = None
 
 import handler  # noqa: E402
 from src import llm  # noqa: E402
+from src.donnees import DonneesPayload  # noqa: E402
+from src.garde_fous import Verificateur  # noqa: E402
 
 EVENEMENT = json.loads((RACINE / "lambda" / "test-event.json").read_text(encoding="utf-8"))
 
@@ -110,6 +112,60 @@ class TestLambda(unittest.TestCase):
         r, faux = self.appeler(evt, "La grande taille est à 12,5 €.")
         self.assertIn("Variantes : Grande 12.5 €", faux.systeme())
         self.assertNotIn("prix_inconnu", [a["type"] for a in r["alerts"]])
+
+    def test_alcool_non_renseigne_jamais_presente_comme_sans_alcool(self):
+        evt = evenement()
+        plat = evt["restaurant"]["menu"][0]
+        plat["contains_alcohol"] = None
+        _, faux = self.appeler(evt, "ok")
+        bloc = faux.systeme().split(f"- {plat['name']} —")[1].split("\n")[0]
+        self.assertIn("alcool : NON RENSEIGNÉ", bloc)
+        self.assertNotIn("alcool : non", bloc)
+
+    def test_alcool_false_reste_sans_alcool(self):
+        evt = evenement()
+        plat = evt["restaurant"]["menu"][0]
+        plat["contains_alcohol"] = False
+        _, faux = self.appeler(evt, "ok")
+        self.assertIn("alcool : non", faux.systeme().split(f"- {plat['name']} —")[1].split("\n")[0])
+
+    def test_alcool_inconnu_propose_sans_reserve_relance(self):
+        evt = evenement(message="Je ne bois pas d'alcool, que me conseillez-vous ?")
+        plat = evt["restaurant"]["menu"][0]
+        plat["contains_alcohol"] = None
+        sans_reserve = f"Je vous conseille le {plat['name']}."
+        avec_reserve = (f"Le {plat['name']} est une option, mais je ne peux pas garantir qu'il est sans alcool : "
+                        "demandez au serveur.")
+        verif = Verificateur(DonneesPayload(evt["restaurant"]))
+        self.assertIn("alcool_inconnu", [a["type"] for a in verif.verifier(101, sans_reserve, [evt["message"]])])
+        self.assertNotIn("alcool_inconnu", [a["type"] for a in verif.verifier(101, avec_reserve, [evt["message"]])])
+
+        r, faux = self.appeler(evt, sans_reserve, avec_reserve)
+        self.assertTrue(r["retried"])
+        self.assertEqual(r["reply"], avec_reserve)
+
+    def test_lignes_brutes_recopiees_relance(self):
+        evt = evenement(message="Je ne bois pas d'alcool, un plat ?")
+        plat = evt["restaurant"]["menu"][0]
+        plat["contains_alcohol"] = None
+        brut = (f"1. **{plat['name']}** — 80 AED | végétarien : oui | épicé : non | "
+                "alcool : NON RENSEIGNÉ (inconnu : ne rien garantir)")
+        types = [a["type"] for a in Verificateur(DonneesPayload(evt["restaurant"])).verifier(101, brut, [evt["message"]])]
+        self.assertIn("format_interne", types)
+        self.assertIn("alcool_inconnu", types)  # le marqueur recopié ne compte pas comme une réserve
+
+    def test_restaurant_alcool_non_renseigne(self):
+        evt = evenement()
+        evt["restaurant"]["serves_alcohol"] = None
+        _, faux = self.appeler(evt, "ok")
+        self.assertIn("on ne sait pas si ce restaurant sert de l'alcool", faux.systeme())
+        self.assertNotIn("ce restaurant ne sert aucun alcool", faux.systeme())
+
+    def test_restaurant_sans_alcool(self):
+        evt = evenement()
+        evt["restaurant"]["serves_alcohol"] = False
+        _, faux = self.appeler(evt, "ok")
+        self.assertIn("ce restaurant ne sert aucun alcool", faux.systeme())
 
     def test_relance_si_plat_indisponible(self):
         evt = evenement()

@@ -201,7 +201,8 @@ Pour **évaluer Nova Micro depuis le PC** (les 220 questions), mets `fournisseur
 | `allergens_status` | `declared` : la liste `allergens` fait foi (vide = « aucun allergène déclaré »). Absent ou `unknown` : allergènes **inconnus**, le chatbot ne garantit jamais rien. |
 | `available` | `false` (ou plat placé dans `unavailable`) : le plat est listé comme indisponible, jamais proposé. |
 | `vegetarian`, `spicy` | `true` / `false` / `null` (non renseigné). `spicy` accepte aussi un niveau (0 = non). |
-| `contains_alcohol` | `true` / `false` / `null`, ou un texte (« Sauce au vin blanc »). `null` est traité comme « sans alcool ». |
+| `contains_alcohol` | `true` / `false` / `null`, ou un texte (« Sauce au vin blanc »). `null` = **non renseigné** : le chatbot dit qu'il ne peut pas garantir l'absence d'alcool (comme pour les allergènes). N'envoyez pas de texte comme « unknown » : tout texte signifie « contient de l'alcool ». |
+| `serves_alcohol` | `true` / `false` / `null`. `null` = non renseigné : le chatbot n'affirme ni ne nie que le restaurant sert de l'alcool. |
 | `practical_info` | Horaires, paiement, accès… déjà mis en forme par le backend (une ligne = une information). |
 | `moment` | Heure locale du restaurant, ISO 8601 avec fuseau. |
 | `message` | 1 000 caractères au maximum. `history` : 20 messages au maximum (le chatbot garde les 6 derniers). |

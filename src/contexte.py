@@ -32,13 +32,23 @@ def _allergenes(plat):
     return plat["allergenes_fr"]
 
 
+def _alcool(valeur):
+    # « » = non renseigné (backend : contains_alcohol null). Comme pour les allergènes,
+    # le modèle ne doit alors jamais affirmer que le plat est sans alcool.
+    if valeur == "":
+        return "NON RENSEIGNÉ (inconnu : ne rien garantir)"
+    if valeur == "non":
+        return "non"
+    return "oui" if valeur == "oui" else f"oui ({valeur})"
+
+
 def _ligne_plat(plat, devise, descriptions):
     # Chaque attribut est écrit pour CHAQUE plat (oui / non) : avec des étiquettes seulement
     # quand c'est « oui », le modèle 4B les attribuait parfois au mauvais plat.
     alcool = plat["contient_alcool"]
     attributs = [f"végétarien : {plat['vegetarien'] or 'non renseigné'}",
                  f"épicé : {plat['epice'] or 'non renseigné'}",
-                 "alcool : " + ("non" if alcool in ("", "non") else "oui" if alcool == "oui" else f"oui ({alcool})")]
+                 "alcool : " + _alcool(alcool)]
     description = plat["description"] if descriptions == "completes" else _premiere_phrase(plat["description"])
     ligne = (f"- {plat['nom']} — {_prix(plat['prix'])} {devise} | {' | '.join(attributs)}"
              f"\n  Allergènes : {_allergenes(plat)}\n  {description}")
